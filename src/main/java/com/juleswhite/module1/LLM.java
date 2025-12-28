@@ -21,11 +21,11 @@ public class LLM {
      * 1. Provider Independence: By using our own Message abstraction, we can easily switch
      *    between different LLM providers (OpenAI, Anthropic, Google, etc.) without changing
      *    any code in the rest of the application. Only this method needs modification.
-     *
+     * <p>
      * 2. API Evolution Protection: LLM provider APIs frequently change. This abstraction
      *    insulates the rest of the codebase from these changes. If OpenAI deprecates an
      *    API or changes its data structures, we only need to update this single method.
-     *
+     * <p>
      * 3. Testing and Mocking: This approach makes testing significantly easier. We can
      *    mock this method with predictable responses for unit tests without needing to
      *    stub complex provider-specific APIs.
@@ -33,13 +33,13 @@ public class LLM {
      * 4. Cost Control: We can easily implement fallback strategies, rate limiting, or
      *    routing logic to different models/providers based on cost or performance needs
      *    without affecting the consumer code.
-     *
+     * <p>
      * 5. Observability: This centralized method provides a single point for adding logging,
      *    metrics, error handling, and monitoring for all LLM interactions.
-     *
+     * <p>
      * 6. Future-Proofing: As new LLM providers emerge or as we develop internal models,
      *    we can integrate them seamlessly by just adapting this method.
-     *
+     * <p>
      * Example future extension:
      * ```java
      * if (useAnthropic) {
@@ -61,7 +61,7 @@ public class LLM {
         // Transform custom Message objects to OpenAI's ChatCompletionMessageParam objects
         ChatCompletionCreateParams.Builder paramsBuilder = ChatCompletionCreateParams.builder()
                 .model(ChatModel.GPT_4_1)
-                .maxTokens(1024);
+                .maxCompletionTokens(1024);
 
         // Add messages individually to the builder
         for (Message message : messages) {
@@ -88,7 +88,7 @@ public class LLM {
         ChatCompletion completion = client.chat().completions().create(paramsBuilder.build());
 
         // Return content from first choice
-        return completion.choices().get(0).message().content().get();
+        return completion.choices().getFirst().message().content().get();
     }
 
 }
